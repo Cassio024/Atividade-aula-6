@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objetos 3D Interativos - Three.js</title>
+    <link rel="stylesheet" href="script.css">
+    <style>
+        #controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: sans-serif;
+            font-size: 14px;
+            z-index: 10; /* Garante que fique sobre o canvas */
+        }
+        #controls label, #controls input, #controls span {
+            display: block;
+            margin-bottom: 5px;
+        }
+        #controls input[type="range"] {
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="controls">
+        <label for="speedX">Velocidade Rotação X:</label>
+        <input type="range" id="speedX" name="speedX" min="-0.05" max="0.05" step="0.001" value="0.005">
+        <span id="speedXValue">0.005</span>
+
+        <label for="speedY">Velocidade Rotação Y:</label>
+        <input type="range" id="speedY" name="speedY" min="-0.05" max="0.05" step="0.001" value="0.01">
+        <span id="speedYValue">0.010</span>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+        }
+      }
+    </script>
+
+</body>
+<script type="module" src="three.js"></script>
+</html>
